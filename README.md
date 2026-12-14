@@ -1,4 +1,11 @@
+# Project archived
+
+Neither maintainer still uses this, and vault's license has prohibited updating the dependencies for some time.
+As we don't use it, porting to openBao is a possibility, but not one either of us wants to do given it will probably break initially.
+Reach out directly on CNCF slack, or an issue on argocd-lovely-plugin if you'd like to become the maintainer.
+
 # argocd-vault-replacer
+
 A  plugin for [ArgoCD lovely plugin](https://github.com/crumbhole/argocd-lovely-plugin) to replace placeholders in Kubernetes manifests with secrets stored in [Hashicorp Vault](https://www.vaultproject.io/). The binary will scan the current directory recursively for any .yaml (or .yml if you're so inclined) files, or take yaml from stdin, and attempt to replace strings of the form `<secret:/store/data/path~key>` with those obtained from a Vault kv2 store.
 
 If you use it as the reader in a unix pipe, it will instead read from stdin. In this scenario it can post-process the output of another tool, such as Kustomize or Helm.
